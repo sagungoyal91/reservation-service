@@ -43,7 +43,7 @@ log.info("INIT status saved");
                     hotelClient.reserveRooms(
                             r.getHotelId(),
                             r.getRooms());
-log.info("isHotelReserved" +isHotelReserved);
+            log.info("isHotelReserved{}", isHotelReserved);
             if (!isHotelReserved) {
                 log.info("Reservation Status -Failed");
                 throw new RuntimeException("Hotel failed");
@@ -56,7 +56,7 @@ log.info("isHotelReserved" +isHotelReserved);
                   /*  paymentClient.charge(
                             r.getCustomerId(),
                             r.getAmount());*/
-log.info(paid + "paid");
+            log.info("{}paid", paid);
             if (!paid) {
                 log.info("Reservation Status -Payment Failed");
                 throw new RuntimeException("Payment failed");
@@ -78,7 +78,7 @@ log.info(paid + "paid");
     }
 
     public Reservation getReservationData(String id) {
-        log.info("reservation id is: "+id);
+        log.info("reservation id is: {}", id);
         return repo.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Reservation not found: " + id));

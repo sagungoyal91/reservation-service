@@ -1,5 +1,6 @@
 package com.hrs.reservation_service.client;
 
+import com.hrs.reservation_service.response.PaymentResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -13,16 +14,18 @@ public class PaymentClient {
     @Autowired
     private WebClient webClient;
 
-    public boolean charge(String customerId, BigDecimal amount) {
+    public PaymentResponse process(String customerId, BigDecimal amount, String reservationId, String method) {
 
-        return Boolean.TRUE.equals(webClient.post()
-                .uri("http://localhost:8084/payments/charge")
+        return webClient.post()
+                .uri("http://localhost:8083/api/v1/payment/process")
                 .bodyValue(Map.of(
                         "customerId", customerId,
-                        "amount", amount))
+                        "reservationId", reservationId,
+                        "amount", amount,
+                        "method", method))
                 .retrieve()
-                .bodyToMono(Boolean.class)
-                .block());
+                .bodyToMono(PaymentResponse.class)
+                .block();
     }
 }
 
